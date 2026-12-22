@@ -3,13 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>BM and ESS daily practice</title>
-<meta name="claude:search" content="A tap-only daily study app for IB Business Management HL and Environmental Systems and Societies HL, with 18 days of work for each subject. The student opens today's tasks from a calendar, flips key term cards, taps answers in quizzes, writes exam answers in a notebook with step-by-step hints, and copies a message for marking. Missed questions come back for review. Blue and green, large touch buttons, made for a tablet.">
+<title>BM, ESS and math practice</title>
+<meta name="claude:search" content="A tap-only daily study app for IB Business Management HL, Environmental Systems and Societies HL and Math AI SL, with 18 days of work for BM and ESS and 100 math questions in the style of Paper 1. The student opens today's tasks from a calendar, flips key term cards, taps answers in quizzes, writes exam answers in a notebook with step-by-step hints, and copies a message for marking. Missed questions come back for review. Blue, green and orange, large touch buttons, made for a tablet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#11141d);--ink:light-dark(#14161f,#eef0f7);--soft:light-dark(#eceffc,#1d2338);--line:light-dark(#c9cee0,#3a4260);--bm:#2446c8;--es:#0b6b4b;--main:var(--bm);--link:light-dark(#2446c8,#9db1ff);--go:#ffd23f;--ok:light-dark(#0b6b4b,#6fdcae);--okbg:light-dark(#dcf5e9,#12372a);--no:light-dark(#b3261e,#ffaaa2);--nobg:light-dark(#fde7e4,#43201d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11141d);--ink:light-dark(#14161f,#eef0f7);--soft:light-dark(#eceffc,#1d2338);--line:light-dark(#c9cee0,#3a4260);--bm:#2446c8;--es:#0b6b4b;--ma:#a3420a;--main:var(--bm);--link:light-dark(#2446c8,#9db1ff);--go:#ffd23f;--ok:light-dark(#0b6b4b,#6fdcae);--okbg:light-dark(#dcf5e9,#12372a);--no:light-dark(#b3261e,#ffaaa2);--nobg:light-dark(#fde7e4,#43201d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-sub=ess]{--main:var(--es);--link:light-dark(#0b6b4b,#7fdcb4);--soft:light-dark(#e4f4ec,#16302a)}
+:root[data-sub=math]{--main:var(--ma);--link:light-dark(#a3420a,#ffb68a);--soft:light-dark(#fdeee4,#3a2417)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 18px}
@@ -33,9 +34,9 @@ main{padding:28px max(4vw,16px) 60px}
 main .in{display:grid;gap:20px}
 .go{background:var(--go);border-color:var(--go);color:#14161f;font-weight:700;justify-self:start;min-width:160px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .tile{border:0;border-radius:22px;color:#fff;padding:24px;text-align:left;display:grid;gap:10px;align-content:space-between;min-height:250px;background:var(--bm)}
-.tile.ess{background:var(--es)}.tile b{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:900}
+.tile.ess{background:var(--es)}.tile.math{background:var(--ma)}.tile b{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:900}
 .tile .cta{background:var(--go);color:#14161f;border-radius:12px;padding:10px 18px;font-weight:700;justify-self:start}
 .pips{display:flex;gap:6px}.pips i{height:8px;flex:1;border-radius:9px;background:#fff5}.pips i.on{background:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -43,9 +44,12 @@ main .in{display:grid;gap:20px}
 .cal>div.hd{min-height:0;background:none;text-align:center;padding:0;font-weight:700}
 .cal>div.now{outline:3px solid var(--go)}.cal>div.off{background:none}
 .cal button{min-height:44px;padding:2px;font-size:15px;font-weight:700;border-radius:9px;border-color:var(--bm)}
-.cal button.ess{border-color:var(--es)}
+.cal button.ess{border-color:var(--es)}.cal button.math{border-color:var(--ma)}
 .cal button.part{background:linear-gradient(90deg,#2446c833 50%,transparent 50%)}.cal button.ess.part{background:linear-gradient(90deg,#0b6b4b44 50%,transparent 50%)}
 .cal button.full{background:var(--bm);color:#fff}.cal button.ess.full{background:var(--es);color:#fff}
+.cal button.math.part{background:linear-gradient(90deg,#a3420a44 50%,transparent 50%)}.cal button.math.full{background:var(--ma);color:#fff}
+.topics{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.topics button{text-align:left;display:grid;gap:6px;align-content:space-between;padding:14px 16px;line-height:1.35}.topics .bar{width:100%}
+ul.key{margin:0;padding:0;list-style:none;display:grid;gap:12px}ul.key li{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:20px}
 .card{width:100%;min-height:290px;border:0;border-radius:22px;background:var(--main);color:#fff;padding:28px;font-size:22px;line-height:1.45;display:grid;place-content:center;text-align:center;gap:12px}
 .card b{font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:900}.card small{font-size:17px}
 .bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--main)}
@@ -68,20 +72,21 @@ pre{margin:0;white-space:pre-wrap;font:inherit;background:var(--soft);padding:18
 ol{margin:0;padding-left:1.4em}
 .timer{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;min-width:96px}.timer.over{color:var(--no)}
 </style>
-<header><div class="in"><div class="top"><h1 id="title">BM and ESS daily practice</h1><button class="home" data-a="home" id="home">Home</button></div><p class="goal" id="goal"></p><nav id="nav" aria-label="Steps"></nav></div></header>
+<header><div class="in"><div class="top"><h1 id="title">BM, ESS and math practice</h1><button class="home" data-a="home" id="home">Home</button></div><p class="goal" id="goal"></p><nav id="nav" aria-label="Steps"></nav></div></header>
 <main><div class="in" id="view"></div></main>
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="math.js"></script>
 <script>
 {
-const KEY='daily-practice-v2',$=i=>document.getElementById(i),NAME={bm:'BM',ess:'ESS'};
+const KEY='daily-practice-v2',$=i=>document.getElementById(i),NAME={bm:'BM',ess:'ESS',math:'Math'},SUBS=['bm','ess'],TOPICS=Array.from({length:17},(_,i)=>'math'+(i+1));
 // Day number → date. 25 December and 1 January are days off.
 const DATES=[22,23,24,26,27,28,29,30,31].map(n=>[2026,11,n]).concat([2,3,4,5,6,7,8,9,10].map(n=>[2027,0,n]));
 const num=d=>Math.round(Date.UTC(...d)/864e5),today=()=>{const t=new Date();return num([t.getFullYear(),t.getMonth(),t.getDate()])};
 const MOCK=num([2027,0,11]);
-const LABEL={cards:'Cards',example:'Example',fill:'Fill in',quiz:'Quiz',note:'Notebook',send:'Send'};
-const split=k=>({sub:k.startsWith('ess')?'ess':'bm',day:+k.replace(/\D/g,'')});
-const stepsOf=k=>{const d=DATA[k];if(k==='ess15')return['note','cards','send'];return[d.terms.length&&'cards',d.ex.length&&'example',d.fills.length&&'fill',(d.quiz.length||d.mix)&&'quiz','note','send'].filter(Boolean)};
+const LABEL={key:'Key points',cards:'Cards',example:'Example',fill:'Fill in',quiz:'Quiz',note:'Notebook',send:'Send'};
+const split=k=>({sub:k.replace(/\d+$/,''),day:+k.replace(/\D/g,'')});
+const stepsOf=k=>{const d=DATA[k];if(k==='ess15')return['note','cards','send'];if(k==='math18')return['quiz'];if(d.key)return['key','quiz'];return[d.terms.length&&'cards',d.ex.length&&'example',d.fills.length&&'fill',(d.quiz.length||d.mix)&&'quiz','note','send'].filter(Boolean)};
 const fresh=k=>({step:stepsOf(k)[0],done:[],queue:DATA[k].terms.map((_,i)=>i),flip:false,fill:0,fillMiss:[],fillBad:[],qi:0,pick:null,ans:{},miss:[],retry:false,list:null,hints:{},help:false,sec:0,since:0,redo:false});
 let st={view:'home',d:{},rev:{},rs:null,days:[]},copied='',armed=false;
 // Progress records: sent only from a device opened with the teacher's link (#r-CODE). Kept in a queue until the sheet answers.
@@ -118,19 +123,21 @@ const miss=key=>{st.rev[key]={box:0,due:today()+1}};
 const right=key=>{const r=st.rev[key];if(!r)return;if(r.box>=1)delete st.rev[key];else st.rev[key]={box:1,due:today()+3}};
 const due=()=>Object.keys(st.rev).filter(k=>st.rev[k].due<=today());
 const studied=()=>{const t=today();if(!st.days.includes(t))st.days.push(t)};
-const status=k=>{const s=st.d[k];return!s||!s.done.length?'':s.done.includes('send')?'full':'part'};
+const status=k=>{const s=st.d[k];return!s||!s.done.length?'':s.done.includes(stepsOf(k).at(-1))?'full':'part'};
 const mixList=k=>{const{sub}=split(k),all=Object.keys(DATA).filter(x=>split(x).sub===sub).flatMap(x=>DATA[x].quiz.map((_,i)=>x+'|q'+i)),bad=all.filter(x=>st.rev[x]);return shuffle(bad).concat(shuffle(all.filter(x=>!st.rev[x]))).slice(0,DATA[k].mix)};
 
 const quizCard=(q,seed,p,pos,len)=>{const has=p!=null;return`<div class="bar"><i style="width:${pos/len*100}%"></i></div><h2>${q[0]}</h2><div class="opts">${mix(q[1],seed).map(o=>`<button data-a="pick" data-v="${o.i}" ${has?'disabled':''} class="${has?(o.i===0?'ok':o.i===p?'no':''):''}">${o.t}</button>`).join('')}</div>${has?`<p class="fb ${p===0?'ok2':'no2'}">${p===0?'Correct.':'Not this one.'} ${q[2]}</p><button class="go" data-a="qnext">Continue</button>`:`<p>${pos+1} of ${len}</p>`}`};
 
+const isMath=()=>st.view.startsWith('math');
 const V={
+key:d=>`<h2>Key points</h2><ul class="key">${d.key.map(x=>`<li>${x}</li>`).join('')}</ul><p>Do the working in your notebook and use your calculator. You do not need to send a photo for math.</p>${next('Start the questions')}`,
 cards(d,s){const n=d.terms.length,left=s.queue.length;if(!left)return`<h2>You went through all ${n} cards</h2><p>The ones you missed will come back in your review.</p><div class="row">${next()}<button data-a="cards">Go through them again</button></div>`;
 const t=d.terms[s.queue[0]];return`<div class="bar"><i style="width:${(n-left)/n*100}%"></i></div><button class="card" data-a="flip">${s.flip?`<span>${t[1]}</span><span lang="ja">${t[2]}</span>`:`<b>${t[0]}</b><small>Say the meaning, then tap the card</small>`}</button>${s.flip?`<div class="row"><button class="go" data-a="know">I knew it</button><button data-a="again">Show me again later</button></div>`:`<p>${left} of ${n} cards left</p>`}`},
 example:d=>sheet(d.ex,'Worked example for this day')+next(),
 fill(d,s){const N=d.fills.length,f=d.fills[s.fill];return`<h2>Tap the missing answer</h2>${d.fill.length?sheet(d.fill,'Text with blanks A, B, C and so on'):`<p>${d.fillNote}</p>`}${s.fill?`<div class="row">${d.fills.slice(0,s.fill).map(x=>`<span class="fb ok2"><b>${x[0].split('  ')[0]}</b> ${x[1][0]}</span>`).join('')}</div>`:''}${f?`<div class="box"><h3>${f[0]}</h3><div class="chips">${mix(f[1],s.fill).map(o=>`<button data-a="fill" data-v="${o.i}" class="${s.fillBad.includes(o.i)?'no':''}">${o.t}</button>`).join('')}</div>${s.fillBad.length?`<p class="fb no2">Not yet. ${f[2]}</p>`:''}</div>`:`<p>Right on the first try: <b>${N-s.fillMiss.length} of ${N}</b></p>${next()}`}`},
 quiz(d,s){const k=st.view;if(!s.list){s.list=d.mix?mixList(k):d.quiz.map((_,i)=>k+'|q'+i);s.qi=0}
-if(s.qi>=s.list.length){const a=Object.values(s.ans);return`<h2>First try: ${a.filter(x=>x===0).length} of ${a.length}</h2>${s.miss.length?`<p>${s.miss.length} to try again. They will also come back tomorrow.</p><div class="row"><button class="go" data-a="retry">Try them again now</button><button data-a="next">Next step</button></div>`:next()}`}
-const key=s.list[s.qi];return quizCard(item(key),+key.split('|')[1].slice(1)+split(key.split('|')[0]).day,s.pick,s.qi,s.list.length)},
+if(s.qi>=s.list.length){const a=Object.values(s.ans);return`<h2>First try: ${a.filter(x=>x===0).length} of ${a.length}</h2>${s.miss.length?`<p>${s.miss.length} to try again. They will also come back tomorrow.</p><div class="row"><button class="go" data-a="retry">Try them again now</button><button data-a="next">${isMath()?'Back to all topics':'Next step'}</button></div>`:next(isMath()?'Back to all topics':'')}`}
+const key=s.list[s.qi];return quizCard(item(key),+key.split('|')[1].slice(1)+split(key.split('|')[0]).day,s.pick,s.qi,s.list.length)+(d.key&&!d.mix?`<details><summary>Key points</summary><ul class="key">${d.key.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'')},
 note(d,s){const{sub,day}=split(st.view),lim=d.limit;return`<div class="two"><div style="display:grid;gap:16px">${sheet(d.nb,'Questions for your notebook')}${d.extra?`<details><summary>${d.extra[0]}</summary>${sheet(d.extra[1],'Case study')}</details>`:''}</div><div class="stick"><div class="row"><span class="timer ${lim&&secs(s)>lim*60?'over':''}" id="timer">${clock(secs(s))}</span><button data-a="timer" class="${s.since?'':'go'}">${s.since?'Pause':'Start timer'}</button>${lim?`<span>Time limit: ${lim} min</span>`:''}</div><p>Write in your notebook. At the top: “${NAME[sub]} Day ${day}, ${s.redo?'redo':'first try'}”.</p>${d.hints.length?`<p>Think for 5 minutes before you open a hint.</p>`:''}${d.hints.map((q,i)=>{const h=s.hints[i]||0;return`<div class="q"><div class="qh"><b>${q[0]}</b>${h<3?`<button data-a="hint" data-v="${i}">Open hint ${h+1}</button>`:'<span>Still stuck? Write “I got this far”.</span>'}</div>${q.slice(1,1+h).map((x,j)=>`<div class="hint"><b>Hint ${j+1}</b> ${x}</div>`).join('')}</div>`}).join('')}${d.help.length?(s.help?sheet(d.help,'More hints'):`<button data-a="help">${d.hints.length?'Open more help':'Open the hints'}</button>`):''}${next('I finished writing')}</div></div>`},
 send:(d,s)=>`<h2>Send your work</h2><ol><li>Take a photo of each notebook page.</li><li>Copy the message below.</li><li>Send the photos and the message to your parent.</li></ol><div class="row"><span>Which try is this?</span><button data-a="try" data-v="0" class="${s.redo?'':'ok'}">First try</button><button data-a="try" data-v="1" class="${s.redo?'ok':''}">Redo</button></div><div class="row"><span>Writing time: <b>${mins(s)?mins(s)+' min':'not set'}</b></span><button data-a="min" data-v="-5">− 5 min</button><button data-a="min" data-v="5">+ 5 min</button></div><pre id="msg" lang="ja">${msg(d,s)}</pre><div class="row"><button class="${copied?'':'go'}" data-a="copy">Copy the message</button><button class="${copied?'go':''}" data-a="finish">I sent it. Finish this day</button><span role="status">${copied}</span></div><div><button data-a="reset">${armed?'Tap again to clear this day':'Start this day again'}</button></div>`};
 const hintList=(d,s)=>Object.entries(s.hints).map(([i,n])=>d.hints[i][0]+' Hint '+n).concat(s.help?['まとめのヒント']:[]);
@@ -140,36 +147,44 @@ if(q.length)a.push(`選択問題 ${q.filter(x=>x===0).length}/${q.length}`);
 return`今日の ${NAME[sub]} の答案です。採点してください。\nDay：${day}\nかかった時間：${mins(s)||'〇'}分\n${s.redo?'解き直し（redo）':'1回目'}\n使ったヒント：${h||'なし'}${a.length?'\nアプリの結果（1回で正解した数）：'+a.join('、'):''}`}
 
 function tile(k){const d=DATA[k],{sub,day}=split(k),s=st.d[k],all=stepsOf(k),f=status(k);return`<button class="tile ${sub}" data-a="open" data-v="${k}"><span>${NAME[sub]} Day ${day}, about ${d.min} min</span><b>${d.title}</b><span class="pips">${all.map(x=>`<i class="${s?.done.includes(x)?'on':''}"></i>`).join('')}</span><span class="cta">${f==='full'?'Done ✓ Open again':f?'Continue: '+LABEL[s.step]:'Start'}</span></button>`}
+// Math is not tied to days: 17 topics, 100 questions, any order.
+const answered=k=>Object.keys(st.d[k]?.ans||{}).length,right1=k=>Object.values(st.d[k]?.ans||{}).filter(x=>x===0).length;
+const mathDone=()=>TOPICS.reduce((a,k)=>a+answered(k),0),nextTopic=()=>TOPICS.find(k=>answered(k)<DATA[k].quiz.length);
+const mathTile=()=>{const n=mathDone();return`<button class="tile math" data-a="open" data-v="math"><span>Math AI SL, Paper 1 style</span><b>100 questions</b><span class="pips"><i style="background:linear-gradient(90deg,#fff ${n}%,#fff5 ${n}%)"></i></span><span class="cta">${n>=100?'All done ✓ Open again':n?n+' of 100 done. Continue':'Start any time'}</span></button>`};
+function mathView(){const n=mathDone(),k=nextTopic(),bad=Object.keys(st.rev).filter(x=>x.startsWith('math')).length;
+return`<div class="bar"><i style="width:${n}%"></i></div><div class="row">${k?`<button class="go" data-a="open" data-v="${k}">${n?'Continue':'Start'}: ${DATA[k].title}</button>`:'<b>You finished all 100 questions.</b>'}${n?`<button data-a="mix">Mixed review, 10 questions${bad?' ('+bad+' you missed)':''}</button>`:''}</div><h2>All topics</h2><div class="topics">${TOPICS.map(x=>{const N=DATA[x].quiz.length,a=answered(x);return`<button data-a="open" data-v="${x}"><b>${DATA[x].title}</b><span>${a?(a<N?a+' of '+N+' done':'Right first time: '+right1(x)+' of '+N):N+' questions'}</span><span class="bar"><i style="width:${a/N*100}%"></i></span></button>`}).join('')}</div>`}
 function homeView(){const t=today(),i=DATES.findIndex(x=>num(x)===t),before=t<num(DATES[0]),after=t>=MOCK,n=due().length;
 let day=i>=0?i+1:before?1:0;
-const open=['bm','ess'].flatMap(s=>DATES.map((x,j)=>num(x)<t&&status(s+(j+1))!=='full'?s+(j+1):0).filter(Boolean)).sort((a,b)=>split(a).day-split(b).day);
+const open=SUBS.flatMap(s=>DATES.map((x,j)=>num(x)<t&&status(s+(j+1))!=='full'?s+(j+1):0).filter(Boolean)).sort((a,b)=>split(a).day-split(b).day);
 $('title').textContent=after?'Mock exam week':day?'Today: Day '+day+' of 18':'Day off';
 const left=MOCK-t;$('goal').textContent=(after?'Do not start any new topics.':left+(left===1?' day':' days')+' to the mock exam week.')+(st.days.length?' You have studied on '+st.days.length+(st.days.length===1?' day.':' days.'):'');
 let h='';
-if(day)h+=`<div class="tiles">${tile('bm'+day)}${tile('ess'+day)}</div><p><b>Only 10 minutes today?</b> Do the cards and the quiz. That still counts.</p>`;
-else if(after)h+=`<div class="tiles"><div class="box"><h3>BM</h3><p>Evening before Paper 1 or 2: do Section A of the 2025 TZ3 paper. For Paper 2, one or two of the three questions is enough.</p><p>Evening before Paper 3: read the four criteria again (Day 11, Example).</p></div><div class="box"><h3>ESS</h3><p>Evening before Paper 1: read the Day 18 booklet and your answers again, and the 6-mark pattern (Day 6, Example).</p><p>Evening before Paper 2: do Question 5 or 6 of HL Practice Paper 2 (20 marks, 38 min).</p></div></div>`;
-else h+=`<p>Rest today. If you like, do a short review.</p>`;
+if(day)h+=`<div class="tiles">${tile('bm'+day)}${tile('ess'+day)}${mathTile()}</div><p><b>Only 10 minutes today?</b> Do one math topic, or one set of cards and a quiz. That still counts.</p>`;
+else if(after)h+=`<div class="tiles">${mathTile()}</div>`+`<div class="tiles"><div class="box"><h3>BM</h3><p>Evening before Paper 1 or 2: do Section A of the 2025 TZ3 paper. For Paper 2, one or two of the three questions is enough.</p><p>Evening before Paper 3: read the four criteria again (Day 11, Example).</p></div><div class="box"><h3>ESS</h3><p>Evening before Paper 1: read the Day 18 booklet and your answers again, and the 6-mark pattern (Day 6, Example).</p><p>Evening before Paper 2: do Question 5 or 6 of HL Practice Paper 2 (20 marks, 38 min).</p></div></div>`;
+else h+=`<p>Rest today. If you like, do a short review or some math.</p><div class="tiles">${mathTile()}</div>`;
 h+=`<div class="box"><div class="row" style="justify-content:space-between"><div><h3>Review</h3><p>${n?`${n} question${n>1?'s':''} you missed before. About ${Math.max(1,Math.ceil(Math.min(n,10)/3))} min.`:Object.keys(st.rev).length?'Nothing for today. Your missed questions come back tomorrow or later.':'Questions you miss will come back here the next day.'}</p></div>${n?'<button class="go" data-a="review">Start review</button>':''}</div></div>`;
 if(open.length&&!before)h+=`<div class="row"><span>Not finished yet. When you have time, start with:</span><button data-a="open" data-v="${open[0]}">${NAME[split(open[0]).sub]} Day ${split(open[0]).day}</button></div>`;
-const first=num([2026,11,21]);h+=`<h2>All days</h2><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="hd">${x}</div>`).join('')}${Array.from({length:21},(_,j)=>{const x=first+j,di=DATES.findIndex(y=>num(y)===x),dt=new Date(x*864e5),lab=dt.getUTCDate()+(dt.getUTCDate()===1||j===0?' '+['Jan','','','','','','','','','','','Dec'][dt.getUTCMonth()]:'');return`<div class="${x===t?'now ':''}${di<0?'off':''}"><span>${lab}</span>${di<0?(j?'<span>Off</span>':''):['bm','ess'].map(s=>`<button class="${s} ${status(s+(di+1))}" data-a="open" data-v="${s+(di+1)}" aria-label="${NAME[s]} Day ${di+1}, ${status(s+(di+1))==='full'?'finished':status(s+(di+1))?'started':'not started'}">${NAME[s]}</button>`).join('')}</div>`}).join('')}</div>`+(recording()?`<p id="sync" role="status">${syncText()}</p>`:'');
+const first=num([2026,11,21]);h+=`<h2>All days</h2><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="hd">${x}</div>`).join('')}${Array.from({length:21},(_,j)=>{const x=first+j,di=DATES.findIndex(y=>num(y)===x),dt=new Date(x*864e5),lab=dt.getUTCDate()+(dt.getUTCDate()===1||j===0?' '+['Jan','','','','','','','','','','','Dec'][dt.getUTCMonth()]:'');return`<div class="${x===t?'now ':''}${di<0?'off':''}"><span>${lab}</span>${di<0?(j?'<span>Off</span>':''):SUBS.map(s=>`<button class="${s} ${status(s+(di+1))}" data-a="open" data-v="${s+(di+1)}" aria-label="${NAME[s]} Day ${di+1}, ${status(s+(di+1))==='full'?'finished':status(s+(di+1))?'started':'not started'}">${NAME[s]}</button>`).join('')}</div>`}).join('')}</div>`+(recording()?`<p id="sync" role="status">${syncText()}</p>`:'');
 return h}
 function revView(){const r=st.rs;if(r.i>=r.list.length)return`<h2>Review finished: ${r.ok} of ${r.list.length}</h2><p>${r.ok===r.list.length?'You remembered them all.':'The ones you missed will come back tomorrow.'}</p><button class="go" data-a="home">Back to home</button>`;
 const key=r.list[r.i];return quizCard(item(key),r.i,r.pick,r.i,r.list.length)}
 
-function draw(){const v=st.view,home=v==='home',rev=v==='rev';document.documentElement.dataset.sub=home||rev?'bm':split(v).sub;$('home').hidden=home;$('nav').innerHTML='';
+function draw(){const v=st.view,home=v==='home',rev=v==='rev';document.documentElement.dataset.sub=home||rev?'bm':split(v).sub;$('home').hidden=home;$('home').textContent=/^math\d/.test(v)?'All topics':'Home';$('nav').innerHTML='';
 if(home)$('view').innerHTML=homeView();
+else if(v==='math'){$('title').textContent='Math AI SL: 100 questions';$('goal').textContent='Paper 1 style. Do them in any order, whenever you have time.';$('view').innerHTML=mathView()}
 else if(rev){$('title').textContent='Review';$('goal').textContent='Questions and terms you missed before.';$('view').innerHTML=revView()}
-else{const d=DATA[v],s=S(),{sub,day}=split(v);$('title').textContent=`${NAME[sub]} Day ${day}: ${d.title}`;$('goal').textContent=d.goal;
+else{const d=DATA[v],s=S(),{sub,day}=split(v);$('title').textContent=isMath()?d.title:`${NAME[sub]} Day ${day}: ${d.title}`;$('goal').textContent=d.goal;
 $('nav').innerHTML=stepsOf(v).map(x=>`<button data-a="step" data-v="${x}" class="${s.done.includes(x)?'done':''}" ${x===s.step?'aria-current="step"':''}>${LABEL[x]}</button>`).join('');
 $('view').innerHTML=V[s.step](d,s)}save()}
 const pause=s=>{if(s?.since){s.sec=secs(s);s.since=0}},cur=()=>st.d[st.view];
 const mark=(s,x)=>{studied();if(!s.done.includes(x))s.done.push(x)};
 const A={
-home(){pause(cur());st.view='home';return 1},
-open(v){st.view=v;S();return 1},
+home(){pause(cur());st.view=/^math\d/.test(st.view)?'math':'home';return 1},
+mix(){st.d.math18=fresh('math18');st.view='math18';return 1},
+open(v){st.view=v;if(v!=='math')S();return 1},
 review(){st.rs={list:shuffle(due()).slice(0,10),i:0,ok:0,pick:null};st.view='rev';return 1},
 step(v,s){pause(s);s.step=v;return 1},
-next(v,s){pause(s);mark(s,s.step);report(st.view,s.step);const a=stepsOf(st.view);s.step=a[Math.min(a.indexOf(s.step)+1,a.length-1)];return 1},
+next(v,s){pause(s);mark(s,s.step);report(st.view,s.step);const a=stepsOf(st.view);const i=a.indexOf(s.step)+1;if(i<a.length)s.step=a[i];else st.view=isMath()?'math':'home';return 1},
 finish(v,s){mark(s,'send');report(st.view,'send');st.view='home';return 1},
 flip(v,s){s.flip=!s.flip},know(v,s){s.queue.shift();s.flip=false},
 again(v,s){const i=s.queue.shift();s.queue.push(i);s.flip=false;if(st.view!=='ess15')miss(st.view+'|t'+i);else{const t=DATA.ess15.terms[i][0];for(const k in DATA)if(k!=='ess15'&&k.startsWith('ess')){const j=DATA[k].terms.findIndex(x=>x[0]===t);if(j>=0){miss(k+'|t'+j);break}}}},
@@ -191,7 +206,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 const tick=setInterval(()=>{const s=cur(),t=$('timer');if(t&&s?.since){t.textContent=clock(secs(s));const l=DATA[st.view].limit;t.classList.toggle('over',!!l&&secs(s)>l*60)}},500);
 addEventListener('hashchange',()=>{linkCode();if(st.view==='home')draw();flush()});addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 let shown=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==shown){shown=today();if(st.view==='home')draw()}});
-const ok=v=>v&&v.d&&v.rev&&(v.view==='home'||v.view==='rev'&&v.rs||DATA[v.view]);
+const ok=v=>v&&v.d&&v.rev&&(v.view==='home'||v.view==='math'||v.view==='rev'&&v.rs||DATA[v.view]);
 const start=x=>{try{const v=ok(x)?x:JSON.parse(localStorage.getItem(KEY));if(ok(v))st=v}catch{}draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
 start();flush();if(hot?.ready)hot.ready(x=>{if(ok(x))start(x)});
